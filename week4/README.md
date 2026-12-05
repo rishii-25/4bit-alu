@@ -65,4 +65,4 @@ yosys -p "read_verilog design.v; synth -top alu4; stat" | tee synth_report.txt
 ```
 
 ## Demo video
-[Watch the demo](demo.mp4)
+(demo.mp4) in the week4 repo
