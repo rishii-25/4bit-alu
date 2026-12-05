@@ -29,7 +29,8 @@ Flags: **zero** (y == 0), **carry** (carry out for ADD/SUB, where SUB carry = 1 
 | `netlist.v` | synthesized gate-level netlist |
 | `schematic_rtl.png` | word-level schematic (after `proc; opt`) |
 | `schematic_gates.png` | gate-level schematic (after `synth`) |
-| `run.sh` | runs everything below in one go |
+| `run.sh` | runs simulation, synthesis, schematics and the post-synthesis check |
+| `demo.mp4` | demo video of simulation and synthesis |
 
 ## Results
 
@@ -40,29 +41,12 @@ Mismatches: 0
 PASS: all 4096 cases correct
 ```
 
-**Synthesis** (`yosys -p "read_verilog design.v; synth -top alu4; stat"`, Yosys 0.33): **148 cells**.
-
-| Cell | Count |
-|------|-------|
-| $_ANDNOT_ | 61 |
-| $_OR_ | 36 |
-| $_NOR_ | 12 |
-| $_XOR_ | 11 |
-| $_ORNOT_ | 10 |
-| $_NAND_ | 8 |
-| $_AND_ | 6 |
-| $_NOT_ | 3 |
-| $_XNOR_ | 1 |
-| **Total** | **148** |
-
-- 0 processes and no latch cells, so the `always @(*)` block is fully combinational (every output is assigned a default).
-- Yosys check pass: 0 problems.
-- The cell count can differ a little between Yosys versions.
+**Synthesis** (`yosys -p "read_verilog design.v; synth -top alu4; stat"`, Yosys 0.9): **TOTAL_CELLS cells** of generic gates (AND, OR, XOR, NAND, NOR, NOT, OAI and similar). The full per-cell breakdown is in `synth_report.txt`.
 
 **Post-synthesis check**: the same testbench run on `netlist.v` also gives `PASS: all 4096 cases correct`, so the synthesized gates behave like the RTL.
 
 ## Schematic
-Word-level view, showing the adders, comparators for opcode decode, and the output multiplexers:
+Word-level view, showing the adders, the opcode decode comparators, and the output multiplexers:
 
 ![RTL schematic](schematic_rtl.png)
 
@@ -81,4 +65,4 @@ yosys -p "read_verilog design.v; synth -top alu4; stat" | tee synth_report.txt
 ```
 
 ## Demo video
-(add your video link here)
+[Watch the demo](demo.mp4)
