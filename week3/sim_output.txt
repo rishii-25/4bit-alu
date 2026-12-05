@@ -1,0 +1,6 @@
+VCD info: dumpfile dump.vcd opened for output.
+----------------------------------------
+Tests run : 4096
+Mismatches: 0
+PASS: all 4096 cases correct
+tb.v:88: $finish called at 4096 (1s)
